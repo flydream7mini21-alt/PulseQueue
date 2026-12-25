@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+pulsequeue.sqlite3
+pulsequeue.db
+backend-node/data/*.sqlite3
+backend-node/data/*.pem
+.github/modernize/
