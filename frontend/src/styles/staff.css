@@ -1,0 +1,33 @@
+.staff-shell {
+  min-height: 100vh;
+  background: #18211d;
+  color: #eef2ee;
+}
+
+.staff-topbar {
+  height: 68px;
+  padding: 0 clamp(20px, 6vw, 80px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #2c3b34;
+  background: #1f2b25;
+}
+
+.staff-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #d8efaa22;
+  color: #d8efaa;
+  font: 700 10px 'DM Sans', sans-serif;
+  letter-spacing: 1px;
+}
+
+.staff-card {
+  background: #222f29;
+  border: 1px solid #32443b;
+  border-radius: 14px;
+  padding: 24px;
+}

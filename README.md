@@ -38,7 +38,7 @@ npm run dev
 ```powershell
 npm run build
 npm start
-```
+```python server.py
 
 Honoが `frontend/dist` を配信します。通常は <http://localhost:8000> を開きます。ポートは `PORT` 環境変数で変更できます。
 
@@ -80,3 +80,32 @@ Honoが `frontend/dist` を配信します。通常は <http://localhost:8000> �
 - デモイベントの定員や会場は `backend-node/src/index.ts` の `sampleEvent` で変更できます。
 - 本番では `PULSEQUEUE_SECRET` に十分長い秘密値を設定してください。HTTPS、アクセス制御、通知配信も本番要件に合わせて追加します。
 - SQLiteは単一Nodeプロセス向けの構成です。複数インスタンスで運用する場合は共有DBとイベント配信の仕組みが別途必要です。
+
+## Updated queue experience
+
+The home screen uses one state-driven ticket card for availability, a personal ticket, waiting position, and call status. On phones the personal ticket moves above event details and a bottom action stays available. The three-step guide is available from the header. The event sharing actions remain separate from ticket handoff.
+
+The staff console is served at `/staff`. Set `PULSEQUEUE_STAFF_KEY` in the server environment before using it; the staff API rejects requests when this value is unset. The browser keeps the entered key in `sessionStorage` for the current tab session.
+
+```powershell
+$env:PULSEQUEUE_STAFF_KEY = "replace-with-a-long-random-value"
+npm start
+```
+
+Staff API routes:
+
+- `GET /api/staff/queue` lists waiting and called tickets.
+- `POST /api/staff/check-in/{id}` records entry for a called ticket.
+- `POST /api/tickets/{id}/defer` moves a waiting ticket back by one place.
+
+When a confirmed ticket is cancelled, the first waiting ticket is promoted and marked as called. Called tickets cannot be handed off or cancelled; staff can mark them checked in from `/staff`.
+
+## Page URLs
+
+- `/events` - event details and ticket entry point
+- `/queue` - live availability, personal ticket, QR, and wait position
+- `/how` - three-step usage guide
+- `/share` - LINE, Discord/native share, and calendar export
+- `/staff` - staff check-in console
+
+The root URL opens the event page. Desktop uses the header links; mobile uses the four-item bottom navigation.
