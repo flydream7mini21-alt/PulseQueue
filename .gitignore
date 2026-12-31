@@ -5,7 +5,13 @@ __pycache__/
 *.py[cod]
 *.tsbuildinfo
 pulsequeue.sqlite3
+pulsequeue.sqlite3-shm
+pulsequeue.sqlite3-wal
+pulsequeue.sqlite3.bak
 pulsequeue.db
+pulsequeue.db.bak
 backend-node/data/*.sqlite3
+backend-node/data/*.sqlite3-shm
+backend-node/data/*.sqlite3-wal
 backend-node/data/*.pem
 .github/modernize/
